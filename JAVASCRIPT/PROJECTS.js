@@ -13,8 +13,10 @@ if (menuToggle && navigation) {
         const isOpen = navigation.classList.toggle("show");
 
         menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
 
     });
+
 
     // Close menu after selecting a navigation link
 
@@ -23,11 +25,14 @@ if (menuToggle && navigation) {
         link.addEventListener("click", () => {
 
             navigation.classList.remove("show");
+
             menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
 
         });
 
     });
+
 
     // Close menu when clicking outside
 
@@ -39,7 +44,25 @@ if (menuToggle && navigation) {
         ) {
 
             navigation.classList.remove("show");
+
             menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+
+        }
+
+    });
+
+
+    // Close menu when resizing to desktop
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 650) {
+
+            navigation.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
 
         }
 
@@ -54,7 +77,10 @@ if (menuToggle && navigation) {
 
 const revealElements = document.querySelectorAll(".reveal");
 
-if ("IntersectionObserver" in window) {
+if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
 
     const revealObserver = new IntersectionObserver((entries, observer) => {
 
