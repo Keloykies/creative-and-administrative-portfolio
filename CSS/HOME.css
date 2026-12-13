@@ -19,14 +19,26 @@ body {
     min-height: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
     background: #27002d;
 }
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
     font-family: 'Roboto', sans-serif;
     color: #ffffff;
+}
+
+/* Keeps the footer at the bottom when the page content is shorter
+   than the browser window. */
+main {
+    width: 100%;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
 }
 
 
@@ -101,6 +113,7 @@ body {
     width: 100%;
     height: 867px;
     min-height: 867px;
+    flex: 1 0 auto;
     position: relative;
     overflow: hidden;
 
@@ -340,6 +353,7 @@ body {
 .home-footer {
     width: 100%;
     min-height: 60px;
+    flex-shrink: 0;
     padding: 0 4.7%;
     display: flex;
     align-items: center;
@@ -629,9 +643,10 @@ body {
 
     .home {
         width: 100%;
-        height: calc(100svh - 90px);
-        min-height: 680px;
-        max-height: 850px;
+        height: auto;
+        min-height: max(680px, calc(100dvh - 90px));
+        max-height: none;
+        flex: 1 0 auto;
     }
 
 
