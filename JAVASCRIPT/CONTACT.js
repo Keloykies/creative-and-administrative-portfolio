@@ -39,6 +39,43 @@ if (menuToggle && navigation) {
 
     });
 
+
+    // CLOSE MENU WHEN CLICKING OUTSIDE
+
+    document.addEventListener("click", function (event) {
+
+        const clickedInsideMenu = navigation.contains(event.target);
+        const clickedToggle = menuToggle.contains(event.target);
+
+        if (!clickedInsideMenu && !clickedToggle) {
+
+            navigation.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        }
+
+    });
+
+
+    // CLOSE MENU WHEN RESIZING TO DESKTOP
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 650) {
+
+            navigation.classList.remove("show");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        }
+
+    });
+
 }
 
 
