@@ -1,16 +1,244 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=HTML/HOME.html">
-    <title>CALE | Creative Portfolio</title>
+
+    <meta name="theme-color" content="#080008">
+    <meta name="description" content="CALE | Creative and Administrative Portfolio">
+
+    <title>CALE | Creative &amp; Administrative Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #080008;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .loading-screen {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo {
+            font-size: clamp(48px, 10vw, 75px);
+            font-weight: 800;
+            letter-spacing: 8px;
+            background: linear-gradient(
+                to bottom,
+                #a000bc,
+                #ffb5ff,
+                #a000bc
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #bda9c0;
+            text-transform: uppercase;
+            margin-bottom: 45px;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 181, 255, 0.15);
+            border-top: 3px solid #ffb5ff;
+            border-right: 3px solid #a000bc;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 25px;
+        }
+
+        .loading-text {
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #e7c9e9;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            width: min(260px, 75vw);
+            height: 3px;
+            background: #301333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #a000bc,
+                #ffb5ff
+            );
+            border-radius: 10px;
+            animation: loading 1.4s ease-in-out forwards;
+        }
+
+        .loading-percentage {
+            margin-top: 12px;
+            color: #a88ba9;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .fallback {
+            margin-top: 35px;
+            font-size: 12px;
+            color: #9d899f;
+        }
+
+        .fallback a {
+            color: #ffb5ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .fallback a:hover {
+            color: #ffffff;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <p>
-        If you are not redirected,
-        <a href="HTML/HOME.html">Visit my portfolio</a>.
-    </p>
+
+    <main class="loading-screen">
+
+        <h1 class="logo">CALE</h1>
+
+        <p class="subtitle">
+            Creative &amp; Administrative Portfolio
+        </p>
+
+        <div class="loader" aria-hidden="true"></div>
+
+        <p class="loading-text" id="loadingText" aria-live="polite">
+            Preparing your experience...
+        </p>
+
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+
+        <p class="loading-percentage" id="percentage">0%</p>
+
+        <p class="fallback">
+            Taking too long?
+            <a href="HTML/HOME.html">Enter Portfolio ↗</a>
+        </p>
+
+    </main>
+
+    <script>
+        const percentage = document.getElementById("percentage");
+        const loadingText = document.getElementById("loadingText");
+
+        const messages = [
+            "Preparing your experience...",
+            "Loading creative projects...",
+            "Almost ready..."
+        ];
+
+        let progress = 0;
+        let messageIndex = 0;
+
+        const loadingInterval = setInterval(() => {
+
+            progress += Math.floor(Math.random() * 9) + 5;
+
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(loadingInterval);
+
+                loadingText.textContent = "Welcome to CALE!";
+
+                setTimeout(() => {
+                    window.location.href = "HTML/HOME.html";
+                }, 350);
+            }
+
+            percentage.textContent = progress + "%";
+
+            if (progress >= 35 && messageIndex === 0) {
+                messageIndex = 1;
+                loadingText.textContent = messages[messageIndex];
+            }
+
+            if (progress >= 70 && messageIndex === 1) {
+                messageIndex = 2;
+                loadingText.textContent = messages[messageIndex];
+            }
+
+        }, 100);
+
+    </script>
+
 </body>
 </html>
