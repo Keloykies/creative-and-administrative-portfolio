@@ -1,4 +1,3 @@
-
 /* ========================================
    GENERAL SETTINGS
 ======================================== */
@@ -301,6 +300,7 @@ a {
 .development-image {
     flex: 1;
     max-width: 145px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -312,11 +312,7 @@ a {
     height: 105px;
     object-fit: contain;
     border-radius: 12px;
-    transition: transform 0.3s ease;
-}
-
-.development-image:hover img {
-    transform: translateY(-5px);
+    transition: none;
 }
 
 .development-image span {
@@ -330,8 +326,10 @@ a {
     display: inline-block;
     margin-top: 10px;
     padding: 6px 10px;
+
     border: 1px solid rgba(255, 181, 255, 0.35);
     border-radius: 20px;
+
     color: #ffb5ff;
     font-size: 12px;
 }
@@ -371,16 +369,16 @@ a {
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .tool-item {
     min-width: 0;
-    padding: 0 28px;
+    padding: 0 18px;
 
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 14px;
 }
 
 .tool-item:not(:last-child) {
@@ -388,11 +386,12 @@ a {
 }
 
 .tool-logo {
-    width: 100px;
-    height: 100px;
+    width: 75px;
+    height: 75px;
     flex-shrink: 0;
+
     object-fit: contain;
-    border-radius: 22px;
+    border-radius: 18px;
 }
 
 .tool-description {
@@ -402,7 +401,7 @@ a {
 .tool-description h3 {
     margin-bottom: 7px;
     font-family: 'Source Serif Pro', serif;
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 700;
 }
 
@@ -415,7 +414,7 @@ a {
 
 
 /* ========================================
-   DESIGN PROCESS
+   WORK PROCESS
 ======================================== */
 
 .process-section {
@@ -438,6 +437,7 @@ a {
 
 .process-container {
     width: 100%;
+
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
@@ -478,7 +478,7 @@ a {
 
 /* ========================================
    FOOTER
-   MATCH ABOUT PAGE EXACTLY
+   MATCH ABOUT PAGE
 ======================================== */
 
 .services-footer {
@@ -555,6 +555,7 @@ a {
 .reveal {
     opacity: 0;
     transform: translateY(25px);
+
     transition:
         opacity 0.9s ease,
         transform 0.9s ease;
@@ -575,6 +576,10 @@ a {
     transition-delay: 0.24s;
 }
 
+.service-card:nth-child(4) {
+    transition-delay: 0.36s;
+}
+
 /* Tools stagger */
 
 .tool-item:nth-child(2) {
@@ -583,6 +588,10 @@ a {
 
 .tool-item:nth-child(3) {
     transition-delay: 0.24s;
+}
+
+.tool-item:nth-child(4) {
+    transition-delay: 0.36s;
 }
 
 /* Process stagger */
@@ -615,9 +624,25 @@ a {
         gap: 18px;
     }
 
+    /* Two tools per row */
+
+    .tools-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 28px;
+    }
+
     .tool-item {
-        padding: 0 16px;
-        gap: 13px;
+        padding: 0 20px;
+        gap: 15px;
+    }
+
+    .tool-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .tool-item:nth-child(3),
+    .tool-item:nth-child(4) {
+        padding-top: 20px;
     }
 
     .tool-logo {
@@ -684,7 +709,7 @@ a {
     }
 
 
-    /* Hero */
+    /* HERO */
 
     .services-hero {
         min-height: 350px;
@@ -702,7 +727,7 @@ a {
     }
 
 
-    /* Services */
+    /* SERVICES */
 
     .my-services {
         padding: 45px 6% 55px;
@@ -747,7 +772,7 @@ a {
     }
 
 
-    /* Tools */
+    /* TOOLS */
 
     .tools-section {
         padding: 45px 7% 30px;
@@ -761,8 +786,15 @@ a {
     .tool-item {
         padding: 0 0 22px;
         gap: 20px;
+
         border-right: none !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .tool-item:nth-child(2),
+    .tool-item:nth-child(3),
+    .tool-item:nth-child(4) {
+        padding-top: 0;
     }
 
     .tool-item:last-child {
@@ -784,7 +816,7 @@ a {
     }
 
 
-    /* Process */
+    /* WORK PROCESS */
 
     .process-section {
         padding: 30px 0 25px;
@@ -808,6 +840,7 @@ a {
 
     .process-card h3 {
         font-size: 18px;
+        white-space: normal;
     }
 
     .process-card p {
@@ -815,7 +848,7 @@ a {
     }
 
 
-    /* Footer - MATCH ABOUT PAGE */
+    /* FOOTER */
 
     .services-footer {
         min-height: 90px;
@@ -841,6 +874,7 @@ a {
         padding: 8px 12px;
         font-size: 10px;
     }
+
 }
 
 
@@ -874,8 +908,12 @@ a {
         width: 70px;
         height: 70px;
     }
-}
 
+    .tool-item {
+        gap: 14px;
+    }
+
+}
 
 
 /* ========================================
@@ -892,7 +930,6 @@ a {
     font-size: 12px;
     font-weight: 400;
 }
-
 
 
 /* ========================================
@@ -913,4 +950,5 @@ a {
         opacity: 1;
         transform: none;
     }
+
 }
