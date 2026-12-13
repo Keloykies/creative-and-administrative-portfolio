@@ -983,3 +983,65 @@ a {
     }
 
 }
+
+
+/* ========================================
+   HOME-MATCHED HEADER / NAVIGATION
+   DESKTOP, TABLET, AND MOBILE
+======================================== */
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .site-header { padding: 0 4%; }
+    .header-greeting { font-size: 23px; }
+    .site-header .navigation { gap: 25px; }
+    .site-header .navigation a { font-size: 12px; }
+}
+
+@media (min-width: 801px) and (max-width: 1000px) {
+    .site-header { padding: 0 4%; }
+    .header-greeting { font-size: 23px; }
+    .site-header .navigation { gap: 25px; }
+    .site-header .navigation a { font-size: 12px; }
+}
+
+@media (min-width: 651px) and (max-width: 800px) {
+    .site-header { padding: 0 4%; }
+    .header-greeting { font-size: 20px; }
+    .site-header .navigation { gap: 17px; }
+    .site-header .navigation a { font-size: 11px; }
+}
+
+@media (max-width: 650px) {
+    .site-header {
+        height: 65px;
+        padding: 0 6%;
+    }
+
+    .header-greeting {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .site-header .navigation {
+        position: absolute;
+        top: 65px;
+        right: 6%;
+        width: 190px;
+        padding: 22px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        background: #35003d;
+        border: 1px solid #7c168b;
+        border-radius: 8px;
+    }
+
+    .site-header .navigation.show { display: flex; }
+    .site-header .navigation a { font-size: 13px; }
+}
