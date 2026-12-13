@@ -63,6 +63,7 @@ body {
     letter-spacing: 0.5px;
     color: white;
     text-decoration: none;
+
     transition: color 0.3s ease;
 }
 
@@ -125,9 +126,10 @@ body {
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: 2px;
-    text-align: center;
 
+    text-align: center;
     color: white;
+
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
 }
 
@@ -138,6 +140,7 @@ body {
 
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+
     align-items: center;
     gap: 65px;
 }
@@ -145,8 +148,6 @@ body {
 
 /* ========================================
    PROFILE IMAGE
-   SHOW COMPLETE PNG
-   NO EXTRA SHADOW / NO ANIMATION
 ======================================== */
 
 .profile-container {
@@ -209,7 +210,6 @@ body {
     font-weight: 400;
     line-height: 1.8;
     letter-spacing: 0.2px;
-
     color: #d8c7d9;
     text-align: left;
 }
@@ -247,19 +247,14 @@ body {
     padding: 10px 16px;
     border-radius: 30px;
 
-    background: linear-gradient(
-        135deg,
-        #c000a5,
-        #79009e
-    );
-
+    background: linear-gradient(135deg, #c000a5, #79009e);
     border: 1px solid rgba(255, 255, 255, 0.12);
 
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.3px;
-
     color: white;
+
     cursor: default;
 
     transition:
@@ -283,7 +278,6 @@ body {
 
 /* ========================================
    SPECIAL SKILLS
-   SLIGHTLY DARKER BACKGROUND
 ======================================== */
 
 .skills-section {
@@ -311,8 +305,8 @@ body {
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: 1.5px;
-    text-align: center;
 
+    text-align: center;
     margin-bottom: 48px;
 
     color: white;
@@ -355,7 +349,6 @@ body {
     font-size: 21px;
     font-weight: 700;
     line-height: 1.3;
-
     margin-bottom: 14px;
     color: white;
 }
@@ -366,7 +359,6 @@ body {
     font-weight: 400;
     line-height: 1.65;
     letter-spacing: 0.2px;
-
     color: #dfd0e0;
 }
 
@@ -384,7 +376,6 @@ body {
 
 /* ========================================
    MY JOURNEY
-   PINK + VIOLET GRADIENT
 ======================================== */
 
 .journey-section {
@@ -423,9 +414,10 @@ body {
     font-weight: 400;
     letter-spacing: 0.3px;
     line-height: 1.6;
-    text-align: center;
 
+    text-align: center;
     color: #ead2eb;
+
     margin-bottom: 65px;
 }
 
@@ -437,7 +429,6 @@ body {
 .timeline {
     width: 100%;
     max-width: 780px;
-
     margin: 0 auto;
     padding-left: 55px;
 
@@ -476,6 +467,7 @@ body {
     left: -50px;
 
     border-radius: 50%;
+
     background: #ffb5ff;
     border: 2px solid #79009e;
 
@@ -530,14 +522,12 @@ body {
 
 /* ========================================
    FOOTER
-   MATCHES HOME PAGE
 ======================================== */
 
 .about-footer {
     width: 100%;
     min-height: 60px;
-
-    padding: 0 4.7%;
+    padding: 10px 4.7%;
 
     display: flex;
     align-items: center;
@@ -550,26 +540,37 @@ body {
 .about-footer p {
     font-family: 'Roboto', sans-serif;
     font-size: 12px;
+    line-height: 1.5;
     color: #b6a1b8;
 }
 
 .footer-buttons {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
 }
 
 .footer-buttons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 9px 16px;
     border-radius: 7px;
 
+    font-family: 'Roboto', sans-serif;
     font-size: 11px;
+    font-weight: 400;
     text-decoration: none;
+    white-space: nowrap;
 
     transition:
         background 0.3s ease,
         color 0.3s ease,
-        transform 0.3s ease;
+        border-color 0.3s ease;
 }
 
 .footer-primary {
@@ -582,6 +583,7 @@ body {
 }
 
 .footer-secondary {
+    background: transparent;
     border: 1px solid #79008c;
     color: white;
 }
@@ -627,6 +629,7 @@ body {
         padding-left: 6%;
         padding-right: 6%;
     }
+
 }
 
 
@@ -705,6 +708,7 @@ body {
         display: flex;
         justify-content: center;
         align-items: center;
+
         overflow: visible;
     }
 
@@ -844,6 +848,7 @@ body {
         padding: 8px 12px;
         font-size: 10px;
     }
+
 }
 
 
@@ -868,55 +873,40 @@ body {
     .skill-card {
         min-height: 135px;
     }
+
 }
 
 
 /* ========================================
-   ACCESSIBILITY
+   SCROLL REVEAL ANIMATIONS
 ======================================== */
 
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-delay: 0ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-
-
-/* ========================================
-   ABOUT PAGE SCROLL ANIMATIONS
-======================================== */
-
-/* Initial hidden state */
 .reveal {
     opacity: 0;
     transform: translateY(25px);
+
     transition:
         opacity 0.8s ease,
         transform 0.8s ease;
 }
 
-/* Visible state */
 .reveal.show {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Slower Getting to Know Me animation */
+
+/* SLOWER INTRODUCTION REVEAL */
+
 .about-intro .reveal {
     transition:
-        opacity 1.4s ease,
-        transform 1.4s ease;
+        opacity 1.2s ease,
+        transform 1.2s ease;
 }
 
-/* Skill cards appear with a slight stagger */
+
+/* STAGGERED SKILL CARDS */
+
 .skills-section .skill-card:nth-child(2) {
     transition-delay: 0.1s;
 }
@@ -937,7 +927,21 @@ body {
     transition-delay: 0.5s;
 }
 
-/* Timeline items appear one after another */
+.skills-section .skill-card:nth-child(7) {
+    transition-delay: 0.6s;
+}
+
+.skills-section .skill-card:nth-child(8) {
+    transition-delay: 0.7s;
+}
+
+.skills-section .skill-card:nth-child(9) {
+    transition-delay: 0.8s;
+}
+
+
+/* STAGGERED TIMELINE */
+
 .journey-section .timeline-item:nth-child(2) {
     transition-delay: 0.1s;
 }
@@ -958,11 +962,31 @@ body {
     transition-delay: 0.5s;
 }
 
-/* Accessibility: respect reduced-motion preferences */
+.journey-section .timeline-item:nth-child(7) {
+    transition-delay: 0.6s;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
     .reveal {
         opacity: 1;
         transform: none;
         transition: none;
     }
+
 }
